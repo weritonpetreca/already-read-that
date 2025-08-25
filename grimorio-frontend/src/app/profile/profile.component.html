@@ -1,0 +1,23 @@
+<div class="container">
+  <div *ngIf="witcher; else loadingOrError">
+    <h2>Profile of {{ witcher.name }}</h2>
+    <div class="profile-card">
+      <h3>Experience Points (XP): {{ witcher.xpPoints }}</h3>
+
+      <h4>Mastery Trophies</h4>
+      <ul *ngIf="witcher.trophies.length > 0; else noTrophies" class="trophy-list">
+        <li *ngFor="let trophy of witcher.trophies">{{ trophy.name }}</li>
+      </ul>
+      <ng-template #noTrophies>
+        <p>No trophies earned yet. Keep on the Trail!</p>
+      </ng-template>
+    </div>
+  </div>
+
+  <ng-template #loadingOrError>
+    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+    <p *ngIf="!errorMessage">Loading profile...</p>
+  </ng-template>
+
+  <a routerLink="/books" class="back-link">Back to Library</a>
+</div>

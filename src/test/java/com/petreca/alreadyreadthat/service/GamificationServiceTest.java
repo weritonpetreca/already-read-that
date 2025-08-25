@@ -2,6 +2,20 @@
 // Cada método @Test define um cenário específico. Usamos Mockito para simular
 // o comportamento dos repositórios, isolando a lógica de negócio do acesso a dados.
 package com.petreca.alreadyreadthat.service;
+import java.util.HashSet;
+import java.util.Optional;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.extension.ExtendWith;
+import static org.mockito.ArgumentMatchers.any;
+import org.mockito.InjectMocks;
+import org.mockito.Mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+import org.mockito.junit.jupiter.MockitoExtension;
+
 import com.petreca.alreadyreadthat.model.Book;
 import com.petreca.alreadyreadthat.model.BookGenre;
 import com.petreca.alreadyreadthat.model.Trophy;
@@ -9,19 +23,6 @@ import com.petreca.alreadyreadthat.model.Witcher;
 import com.petreca.alreadyreadthat.repository.BookRepository;
 import com.petreca.alreadyreadthat.repository.TrophyRepository;
 import com.petreca.alreadyreadthat.repository.WitcherRepository;
-import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.extension.ExtendWith;
-import org.mockito.InjectMocks;
-import org.mockito.Mock;
-import org.mockito.junit.jupiter.MockitoExtension;
-
-import java.util.HashSet;
-import java.util.Optional;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.Mockito.*;
 
 @ExtendWith(MockitoExtension.class)
 class GamificationServiceTest {
@@ -37,7 +38,7 @@ class GamificationServiceTest {
         //Arrange
         Witcher geralt = new Witcher();
         geralt.setId(1L);
-        geralt.setXPPoints(10);
+        geralt.setXpPoints(10);
         geralt.setReadBooks(new HashSet<>());
         Book hugeBook = new Book();
         hugeBook.setId(101L);
@@ -50,7 +51,7 @@ class GamificationServiceTest {
         gamificationService.signAsRead(1L, 101L);
 
         // Assert
-        assertEquals(14, geralt.getXPPoints()); // 10 + 4 = 14
+        assertEquals(14, geralt.getXpPoints()); // 10 + 4 = 14
         assertTrue(geralt.getReadBooks().contains(hugeBook));
         verify(witcherRepository).save(geralt);
     }

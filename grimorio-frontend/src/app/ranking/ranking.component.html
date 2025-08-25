@@ -1,0 +1,19 @@
+<div class="container">
+  <h2>Ranking of the Grand Masters</h2>
+
+  <div *ngIf="ranking.length > 0; else loadingOrError">
+    <ol class="ranking-list">
+      <li *ngFor="let witcher of ranking; let i = index">
+        <span>{{ i + 1 }}. {{ witcher.name }}</span>
+        <span class="xp">{{ witcher.xpPoints }} XP</span>
+      </li>
+    </ol>
+  </div>
+
+  <ng-template #loadingOrError>
+      <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+      <p *ngIf="!errorMessage">Loading ranking...</p>
+  </ng-template>
+
+  <a routerLink="/books" class="back-link">Back to Library</a>
+</div>

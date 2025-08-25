@@ -1,0 +1,48 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  --primary-bg: #1a1a1a;
+  --secondary-bg: #2c2c2c;
+  --font-color: #e0e0e0;
+  --accent-color: #d3a44c;
+  --border-color: #444;
+  --success-color: #4caf50;
+  --error-color: #f44336;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--primary-bg);
+  color: var(--font-color);
+}
+
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background-color: var(--secondary-bg);
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+a { color: var(--accent-color); text-decoration: none; transition: color 0.2s; }
+a:hover { color: #fff; }
+
+button {
+  background-color: var(--accent-color); color: var(--primary-bg); border: none;
+  padding: 12px 24px; font-size: 1rem; font-weight: bold; border-radius: 4px;
+  cursor: pointer; transition: background-color 0.2s;
+}
+button:hover:enabled { background-color: #e6b86a; }
+button:disabled { background-color: #555; cursor: not-allowed; }
+
+.main-header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 1rem 2rem; background-color: var(--secondary-bg);
+  border-bottom: 1px solid var(--border-color);
+}
+.main-nav a { margin: 0 1rem; font-size: 1.1rem; }
+.active-link { text-decoration: underline; }
+
+.error { color: var(--error-color); }
+.success { color: var(--success-color); }

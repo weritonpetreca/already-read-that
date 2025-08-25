@@ -1,0 +1,19 @@
+<header class="main-header" *ngIf="router.url !== '/login'">
+  <div class="header-content">
+    <div class="logo">
+      <a routerLink="/books">Witcher's Grimoire</a>
+    </div>
+    <nav class="main-nav">
+      <a routerLink="/books" routerLinkActive="active-link">Library</a>
+      <a routerLink="/profile" routerLinkActive="active-link">My Profile</a>
+      <a routerLink="/ranking" routerLinkActive="active-link">Ranking</a>
+    </nav>
+    <div class="user-actions">
+      <button (click)="logout()">Logout</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <router-outlet></router-outlet>
+</main>

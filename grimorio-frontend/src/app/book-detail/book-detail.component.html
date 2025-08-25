@@ -1,0 +1,18 @@
+<div class="container" *ngIf="book">
+  <h2>{{ book.title }}</h2>
+  <div class="book-details">
+    <p><strong>Genre:</strong> {{ book.genre }}</p>
+    <p><strong>Pages:</strong> {{ book.pages }}</p>
+    <p><strong>XP Granted:</strong> {{ 1 + Math.floor(book.pages / 100) }}</p>
+  </div>
+  
+  <button (click)="signAsRead()" [disabled]="feedbackMessage !== ''">Sign as Read</button>
+
+  <p *ngIf="feedbackMessage" [ngClass]="{'success': !isError, 'error': isError}">{{ feedbackMessage }}</p>
+
+  <a routerLink="/books" class="back-link">Back to Library</a>
+</div>
+
+<div class="container" *ngIf="!book">
+  <p>Loading book details...</p>
+</div>
