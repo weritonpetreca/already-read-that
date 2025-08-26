@@ -1,0 +1,34 @@
+<div class="container" *ngIf="book">
+  <h2>{{ book.title }}</h2>
+  <div class="book-details">
+    <p><strong>Genre:</strong> {{ book.genre }}</p>
+    <p><strong>Pages:</strong> {{ book.pages }}</p>
+    <p><strong>XP Granted:</strong> {{ 1 + Math.floor(book.pages / 100) }}</p>
+  </div>
+  
+  <!-- Seção de Ação -->
+  <div class="action-section">
+    <!-- Mostra para usuários logados -->
+    <div *ngIf="isLoggedIn">
+      <!-- Se já leu, mostra o status -->
+      <div *ngIf="isAlreadyRead" class="feedback success">
+        ✔️ You have already read this book.
+      </div>
+      <!-- Se não leu, mostra o botão -->
+      <button *ngIf="!isAlreadyRead" (click)="signAsRead()">Sign as Read</button>
+    </div>
+
+    <!-- Mostra para usuários não logados (convidados) -->
+    <div *ngIf="!isLoggedIn" class="feedback info">
+      Please log in to track your readings.
+    </div>
+
+    <!-- Mostra apenas mensagens de erro da API -->
+    <p *ngIf="feedbackMessage && isError" class="error">{{ feedbackMessage }}</p>
+  </div>
+  <a routerLink="/books" class="back-link">Back to Library</a>
+</div>
+
+<div class="container" *ngIf="!book">
+  <p>Loading book details...</p>
+</div>

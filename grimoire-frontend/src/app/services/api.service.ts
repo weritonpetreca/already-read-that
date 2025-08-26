@@ -38,12 +38,12 @@ export class ApiService {
     }
 
     // Corresponde ao WitcherController
-    getWitcherProfile(id: number): Observable<any> {
-        return this.http.get<any>(`${this.apiUrl}/witcher/${id}`);
-    }
-
-    // Corresponde ao WitcherController
     getRanking(): Observable<any[]> {
         return this.http.get<any[]>(`${this.apiUrl}/witcher/ranking`);
+    }
+
+     // Método adicionado para buscar um Witcher por ID
+    getWitcherById(id: number): Observable<any> {
+        return this.http.get(`${this.apiUrl}/witcher/${id}`);
     }
 }

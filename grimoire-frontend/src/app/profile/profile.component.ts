@@ -23,11 +23,11 @@ export class ProfileComponent implements OnInit {
 
     if (witcherId) {
       // Se encontrarmos um ID, pedimos ao serviço para buscar o perfil
-      this.apiService.getWitcherProfile(+witcherId).subscribe({
+      this.apiService.getWitcherById(+witcherId).subscribe({
         next: (data) => {
           this.witcher = data;
         },
-        error: (err) => {
+        error: (err: any) => {
           this.errorMessage = 'Could not load the Witcher profile. Please try logging in again.';
           console.error(err);
         }

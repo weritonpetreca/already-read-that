@@ -20,10 +20,10 @@ export class RankingComponent implements OnInit {
 
   ngOnInit(): void {
     this.apiService.getRanking().subscribe({
-      next: (data) => {
+      next: (data: any[]) => {
         this.ranking = data;
       },
-      error: (err) => {
+      error: (err: any) => {
         this.errorMessage = 'Could not load the ranking. The server might be unavailable.';
         console.error(err);
       }
