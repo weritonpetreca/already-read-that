@@ -3,13 +3,15 @@
     <form class="login-form" (ngSubmit)="onLogin()">
         <div class="form-field">
             <label for="name">Witcher Name</label>
-            <input id="name" ype="text" [(ngModel)]="credentials.name" name="name" required>
+            <input id="name" type="text" [(ngModel)]="credentials.name" name="name" required>
         </div>
         <div class="form-field">
-            <label for="password">Password</label>">
-            <input id="password" type="password"[(ngModel)]="credentials.password" name="password" required>
+            <label for="password">Password</label>
+            <input id="password" type="password" [(ngModel)]="credentials.password" name="password" required>
         </div>
         <button type="submit">Enter the Trail</button>
     </form>
-    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    }
 </div>

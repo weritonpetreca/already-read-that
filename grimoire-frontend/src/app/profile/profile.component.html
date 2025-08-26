@@ -1,23 +1,40 @@
 <div class="container">
-  <div *ngIf="witcher; else loadingOrError">
-    <h2>Profile of {{ witcher.name }}</h2>
+  @if (witcher(); as w) {
+    <h2>Profile of {{ w.name }}</h2>
     <div class="profile-card">
-      <h3>Experience Points (XP): {{ witcher.xpPoints }}</h3>
+      <h3>Experience Points (XP): {{ w.xpPoints }}</h3>
 
       <h4>Mastery Trophies</h4>
-      <ul *ngIf="witcher.trophies.length > 0; else noTrophies" class="trophy-list">
-        <li *ngFor="let trophy of witcher.trophies">{{ trophy.name }}</li>
-      </ul>
-      <ng-template #noTrophies>
+      @if (w.trophies.length > 0) {
+        <ul class="trophy-list">
+          @for (trophy of w.trophies; track trophy.id) {
+            <li>{{ trophy.name }}</li>
+          }
+        </ul>
+      } @else {
         <p>No trophies earned yet. Keep on the Trail!</p>
-      </ng-template>
-    </div>
-  </div>
+      }
 
-  <ng-template #loadingOrError>
-    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
-    <p *ngIf="!errorMessage">Loading profile...</p>
-  </ng-template>
+      <h4>Read Books</h4>
+      @if (w.readBooks.length > 0) {
+        <ul class="read-books-list">
+          @for (book of w.readBooks; track book.id) {
+            <li>
+              <a [routerLink]="['/books', book.id]">{{ book.title }}</a>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>No books read yet. Time to hit the library!</p>
+      }
+    </div>
+  } @else {
+    @if (errorMessage()) {
+      <p class="error">{{ errorMessage() }}</p>
+    } @else {
+      <p>Loading profile...</p>
+    }
+  }
 
   <a routerLink="/books" class="back-link">Back to Library</a>
 </div>

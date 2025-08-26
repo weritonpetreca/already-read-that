@@ -1,18 +1,19 @@
 <div class="container">
   <h2>Leaderboard</h2>
   <p>The most renowned Witchers in the Continent.</p>
-
-  <div *ngIf="ranking.length > 0; else loading">
+  
+  @if (errorMessage()) {
+    <p class="error">{{ errorMessage() }}</p>
+  } @else if (ranking().length > 0) {
     <ol class="ranking-list">
-      <li *ngFor="let witcher of ranking; let i = index">
-        <span class="witcher-name">{{ witcher.name }}</span>
-        <span class="witcher-xp"> {{ witcher.xpPoints }} XP</span>
-      </li>
+      @for (witcher of ranking(); track witcher.id) {
+        <li>
+          <span class="witcher-name">{{ witcher.name }}</span>
+          <span class="witcher-xp"> {{ witcher.xpPoints }} XP</span>
+        </li>
+      }
     </ol>
-  </div>
-
-  <ng-template #loading>
-    <p *ngIf="!errorMessage">Loading ranking...</p>
-    <p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>
-  </ng-template>
+  } @else {
+    <p>Loading ranking...</p>
+  }
 </div>

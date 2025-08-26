@@ -5,6 +5,7 @@
 import { HttpClient } from "@angular/common/http";
 import { Injectable } from "@angular/core";
 import { Observable } from "rxjs";
+import { Book, LoginCredentials, Witcher } from "../models";
 
 @Injectable({
     providedIn: 'root'
@@ -18,32 +19,32 @@ export class ApiService {
     constructor(private http: HttpClient) { }
 
     // Corresponde ao AuthController
-    login(credentials: any): Observable<any> {
-        return this.http.post(`${this.apiUrl}/auth/login`, credentials);
+    login(credentials: LoginCredentials): Observable<Witcher> {
+        return this.http.post<Witcher>(`${this.apiUrl}/auth/login`, credentials);
     }
 
     // Corresponde ao BookController
-    getBooks(): Observable<any[]> {
-        return this.http.get<any[]>(`${this.apiUrl}/books`);
+    getBooks(): Observable<Book[]> {
+        return this.http.get<Book[]>(`${this.apiUrl}/books`);
     }
 
     // Corresponde ao BookController (vamos adicioná-lo depois, mas já deixamos aqui)
-    getBookById(id: number): Observable<any> {
-        return this.http.get<any>(`${this.apiUrl}/books/${id}`);
+    getBookById(id: number): Observable<Book> {
+        return this.http.get<Book>(`${this.apiUrl}/books/${id}`);
     }
 
     // Corresponde ao WitcherController
     signAsRead(witcherId: number, bookId: number): Observable<any> {
-        return this.http.post(`${this.apiUrl}/witcher/${witcherId}/sign-as-read/${bookId}`, {});
+        return this.http.post<void>(`${this.apiUrl}/witcher/${witcherId}/sign-as-read/${bookId}`, {});
     }
 
     // Corresponde ao WitcherController
-    getRanking(): Observable<any[]> {
-        return this.http.get<any[]>(`${this.apiUrl}/witcher/ranking`);
+    getRanking(): Observable<Witcher[]> {
+        return this.http.get<Witcher[]>(`${this.apiUrl}/witcher/ranking`);
     }
 
      // Método adicionado para buscar um Witcher por ID
-    getWitcherById(id: number): Observable<any> {
-        return this.http.get(`${this.apiUrl}/witcher/${id}`);
+    getWitcherById(id: number): Observable<Witcher> {
+        return this.http.get<Witcher>(`${this.apiUrl}/witcher/${id}`);
     }
 }

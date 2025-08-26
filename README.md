@@ -52,7 +52,7 @@ A aplicação backend estará disponível em `http://localhost:8080`.
 
 1. **Abra um novo terminal** e navegue até a pasta do frontend:
    ```bash
-   cd already-read-that/grimorio-front-end
+   cd already-read-that/grimoire-frontend
    ```
 
 2. **Instale as dependências do projeto:**
@@ -65,7 +65,7 @@ A aplicação backend estará disponível em `http://localhost:8080`.
    ng serve
    ```
 
-A aplicação frontend estará disponível em `http://localhost:4200` e se conectará automaticamente ao backend em execução através de um proxy configurado.
+A aplicação frontend estará disponível em `http://localhost:4200`. Ela se conecta diretamente à API do backend, que precisa estar em execução.
 
 ## 🔌 Endpoints da API
 
@@ -92,15 +92,16 @@ Retorna a lista de todos os livros cadastrados.
 #### `GET /api/books/{id}`
 Retorna os detalhes de um livro específico pelo seu ID.
 
-### Gamificação
-
-#### `POST /api/gamification/read/{witcherId}/{bookId}`
-Registra que um Witcher leu um determinado livro. Esta ação atualiza os pontos de XP e pode conceder troféus.
-
 ### Witchers
 
-#### `GET /api/witchers/leaderboard`
-Retorna uma lista com os 10 Witchers com a maior pontuação de XP, em ordem decrescente.
+#### `GET /api/witcher/{id}`
+Retorna o perfil completo de um Witcher, incluindo livros lidos e troféus.
+
+#### `POST /api/witcher/{witcherId}/sign-as-read/{bookId}`
+Registra que um Witcher leu um determinado livro. Esta ação atualiza os pontos de XP e pode conceder troféus.
+
+#### `GET /api/witcher/ranking`
+Retorna uma lista com os 10 Witchers com a maior pontuação de XP (leaderboard), em ordem decrescente.
 
 ## 🗃️ Acesso ao Banco de Dados (H2 Console)
 
@@ -121,7 +122,7 @@ O projeto está organizado em um formato de monorepo, separando claramente o bac
 │   ├── src/
 │   └── pom.xml
 │
-├── grimorio-front-end/       # Contém todo o código do frontend (Angular)
+├── grimoire-frontend/       # Contém todo o código do frontend (Angular)
 │   ├── src/
 │   ├── angular.json
 │   └── package.json
